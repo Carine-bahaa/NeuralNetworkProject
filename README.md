@@ -6,7 +6,7 @@ and load it as shown below, so that all four models train and are evaluated on e
 
 ## Download
 
-Download `preprocessed.npz` here: **[ADD LINK HERE]**
+Download `preprocessed.npz` here: **[https://drive.google.com/file/d/1hj4-Tx9tGdKoPFDl2eAe-lda7WKh7Cc9/view?usp=sharing]**
 
 Put it in your project folder (next to your notebook or script).
 
@@ -23,7 +23,7 @@ X_val    = data["X_val"]      # validation images
 y_val    = data["y_val"]      # validation labels
 X_test   = data["X_test"]     # test images (no labels)
 test_ids = data["test_ids"]   # image_id of each test image, same order as X_test
-classes  = data["classes"]    # class names: classes[3] -> 'farmland'
+labels  = data["labels"]    # labels is a list holding labels names: labels[3] -> 'farmland'
 
 print(X_train.shape, y_train.shape)
 print(X_val.shape, y_val.shape)
@@ -40,7 +40,7 @@ print(X_test.shape, test_ids.shape)
 | `y_val` | (N,) | Validation labels |
 | `X_test` | (N, 64, 64, 3) | Test images (never augmented) |
 | `test_ids` | (N,) | Test `image_id`s, in the same order as `X_test` |
-| `classes` | (11,) | Class names; the position in this list is the class number |
+| `labels` | (11,) | label names; the position in this list is the label number |
 
 `X_train[i]` and `y_train[i]` always belong together. Don't shuffle one without the other
 (Keras `model.fit(..., shuffle=True)` shuffles them together, so that is safe).
