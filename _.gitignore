@@ -1,0 +1,9 @@
+# large files: share these through a link, not through git
+preprocessed.npz
+*.npz
+Data/
+
+# python / IDE
+.venv/
+__pycache__/
+.idea/
