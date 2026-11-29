@@ -39,10 +39,10 @@ X = X.astype("float32") / 255.0  # normalize using division by maximum pixel val
 df = df[df["image_id"].isin(good_img_ids)] # only keep the images with good id (not missing or corrupted)
 
 #convert labels into numbers
-labels = sorted(df["label"].unique())
+classes = sorted(df["label"].unique())
 label_to_number = {}
-for i in range(len(labels)):
-    name = labels[i]
+for i in range(len(classes)):
+    name = classes[i]
     label_to_number[name] = i
 print(label_to_number)
 
@@ -81,12 +81,12 @@ np.savez_compressed(
     X_train=X_train, y_train=Y_train,
     X_val=X_val, y_val=Y_val,
     X_test=X_test, test_ids=np.array(test_ids),
-    classes=np.array(labels),
+    classes=np.array(classes),
 )
 print("Saved preprocessed.npz")
 
 plt.figure(figsize=(14, 6))
-for i, name in enumerate(labels):
+for i, name in enumerate(classes):
     idx = np.where(Y_train == i)[0][0]
     plt.subplot(3, 4, i + 1)
     plt.imshow(X_train[idx])
