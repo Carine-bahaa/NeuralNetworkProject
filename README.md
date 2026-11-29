@@ -23,7 +23,7 @@ X_val    = data["X_val"]      # validation images
 y_val    = data["y_val"]      # validation labels
 X_test   = data["X_test"]     # test images (no labels)
 test_ids = data["test_ids"]   # image_id of each test image, same order as X_test
-labels  = data["labels"]    # labels is a list holding labels names: labels[3] -> 'farmland'
+classes  = data["classes"]    # classes is a list holding labels names: classes[3] -> 'farmland'
 
 print(X_train.shape, y_train.shape)
 print(X_val.shape, y_val.shape)
@@ -40,7 +40,7 @@ print(X_test.shape, test_ids.shape)
 | `y_val` | (N,) | Validation labels |
 | `X_test` | (N, 64, 64, 3) | Test images (never augmented) |
 | `test_ids` | (N,) | Test `image_id`s, in the same order as `X_test` |
-| `labels` | (11,) | label names; the position in this list is the label number |
+| `classes` | (11,) | class names; the position in this list is the class number |
 
 `X_train[i]` and `y_train[i]` always belong together. Don't shuffle one without the other
 (Keras `model.fit(..., shuffle=True)` shuffles them together, so that is safe).
